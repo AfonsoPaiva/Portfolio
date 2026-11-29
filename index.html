@@ -10,14 +10,15 @@
 <body>
     <header>
         <nav>
-            <a href="index.html" data-i18n="nav_about">Sobre</a> |
-            <a href="experience.html" data-i18n="nav_experience">Experiência</a> |
-            <a href="projects.html" data-i18n="nav_projects">Projetos</a> |
-            <a href="docs.html" data-i18n="nav_docs">Documentação</a> |
-            <a href="blog/index.html" data-i18n="nav_blog">Blog</a> |
+            <a href="index.html" data-i18n="nav_about">Sobre</a>
+            <a href="experience.html" data-i18n="nav_experience">Experiência</a>
+            <a href="projects.html" data-i18n="nav_projects">Projetos</a>
+            <a href="research.html" data-i18n="nav_research">Investigação</a>
+            <a href="docs.html" data-i18n="nav_docs">Documentação</a>
+            <a href="blog/index.html" data-i18n="nav_blog">Blog</a>
             <button id="lang-toggle" onclick="toggleLanguage()">🇬🇧</button>
         </nav>
-        <hr>
+        
         <h1>Afonso Paiva</h1>
         <p><strong data-i18n="role_title">Engenheiro de Backend</strong></p>
     </header>
@@ -37,12 +38,15 @@
             <h2 data-i18n="education_heading">Educação</h2>
             <ul>
                 <li>
+                    <img class="edu-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhuOTfAVNqbB5Gr6g2UASv2eJgtmEy17RJy5HaYvWyV-T74ABhXLNwXAk&s=10" alt="ISEP">
                     <strong data-i18n="edu_msc">Mestrado em Engenharia Informática</strong> - ISEP, Porto (2026 - <span data-i18n="expected">Previsto</span> 2028)
                 </li>
                 <li>
+                    <img class="edu-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ1dWNC18lLC2CE_q2mRzpd9yM3EGeecnPPFWAOX1nIg&s" alt="IPCA">
                     <strong data-i18n="edu_bsc">Licenciatura em Engenharia de Jogos Digitais</strong> - IPCA, Braga (2023 - 2026)
                 </li>
                 <li>
+                    <img class="edu-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl4iEAfvXXGK80hs5ARDVLfT0F_904ce9g8-PIWoyM9A&s=10" alt="42 Porto">
                     <strong>Piscine Program</strong> - 42 Porto (2023)
                 </li>
             </ul>
@@ -51,9 +55,9 @@
         <section>
             <h2 data-i18n="skills_heading">Competências Técnicas</h2>
             <ul>
-                <li><strong data-i18n="skills_languages">Linguagens:</strong> Java, Go, Python, SQL, JavaScript, TypeScript, C/C++, C#.</li>
-                <li><strong data-i18n="skills_backend">Backend & Frameworks:</strong> Spring Boot, Microsserviços, REST APIs, JWT, Gin, Docker, Kubernetes.</li>
-                <li><strong data-i18n="skills_db">Bases de Dados & Cloud:</strong> PostgreSQL, TimescaleDB, MySQL, Google Cloud Platform (GCP), Firebase, Redis.</li>
+                <li><strong data-i18n="skills_languages">Linguagens:</strong> <span data-tech="Java,Go,Python,SQL,JavaScript,TypeScript,C/C++,C#">Java, Go, Python, SQL, JavaScript, TypeScript, C/C++, C#</span></li>
+                <li><strong data-i18n="skills_backend">Backend & Frameworks:</strong> <span data-tech="Spring Boot,Microsserviços,REST APIs,JWT,Gin,Docker,Kubernetes">Spring Boot, Microsserviços, REST APIs, JWT, Gin, Docker, Kubernetes</span></li>
+                <li><strong data-i18n="skills_db">Bases de Dados & Cloud:</strong> <span data-tech="PostgreSQL,TimescaleDB,MySQL,Google Cloud,Firebase,Redis">PostgreSQL, TimescaleDB, MySQL, Google Cloud, Firebase, Redis</span></li>
             </ul>
         </section>
 
@@ -69,7 +73,7 @@
     </main>
 
     <footer>
-        <hr>
+        
         <p>&copy; 2026 Afonso Paiva</p>
     </footer>
 

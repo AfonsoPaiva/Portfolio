@@ -3,6 +3,59 @@ const state = {
     data: null
 };
 
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+const TECH_ICONS = {
+    'Java': 'java/java-original.svg',
+    'Java 21': 'java/java-original.svg',
+    'Go': 'go/go-original.svg',
+    'Python': 'python/python-original.svg',
+    'SQL': 'azuresqldatabase/azuresqldatabase-original.svg',
+    'JavaScript': 'javascript/javascript-original.svg',
+    'TypeScript': 'typescript/typescript-original.svg',
+    'Typescript': 'typescript/typescript-original.svg',
+    'C/C++': 'cplusplus/cplusplus-original.svg',
+    'C++': 'cplusplus/cplusplus-original.svg',
+    'C#': 'csharp/csharp-original.svg',
+    'Spring Boot': 'spring/spring-original.svg',
+    'SpringBoot': 'spring/spring-original.svg',
+    'Docker': 'docker/docker-original.svg',
+    'Kubernetes': 'kubernetes/kubernetes-original.svg',
+    'PostgreSQL': 'postgresql/postgresql-original.svg',
+    'TimescaleDB': 'https://cdn.simpleicons.org/timescale',
+    'MySQL': 'mysql/mysql-original.svg',
+    'Google Cloud': 'googlecloud/googlecloud-original.svg',
+    'Google Cloud Platform (GCP)': 'googlecloud/googlecloud-original.svg',
+    'Firebase': 'firebase/firebase-original.svg',
+    'Redis': 'redis/redis-original.svg',
+    'Gin': 'https://cdn.simpleicons.org/gin',
+    'JWT': 'https://cdn.simpleicons.org/jsonwebtokens',
+    'JWT Authentication': 'https://cdn.simpleicons.org/jsonwebtokens',
+    'Stripe': 'https://cdn.simpleicons.org/stripe',
+    'Angular': 'angular/angular-original.svg',
+    'RxJS': 'rxjs/rxjs-original.svg',
+    'Vue': 'vuejs/vuejs-original.svg',
+    'Storybook': 'storybook/storybook-original.svg',
+    'SCSS': 'sass/sass-original.svg',
+    'Flutter': 'flutter/flutter-original.svg',
+    'OpenGL': 'opengl/opengl-original.svg',
+    'GLSL': 'opengl/opengl-original.svg',
+    'Kotlin Coroutines': 'kotlin/kotlin-original.svg',
+    'Reactor': 'spring/spring-original.svg',
+    'OpenTelemetry': 'opentelemetry/opentelemetry-original.svg',
+    'ROS': 'ros/ros-original.svg',
+    'CI/CD': 'githubactions/githubactions-original.svg',
+    'Unity VR': 'unity/unity-original.svg'
+};
+
+function renderTech(list) {
+    return (list || []).map(raw => {
+        const name = raw.trim();
+        const icon = TECH_ICONS[name];
+        const src = icon ? (icon.startsWith('http') ? icon : `${DEVICON}${icon}`) : '';
+        return `<span class="tech-tag">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${name}</span>`;
+    }).join('');
+}
+
 async function loadData() {
     if (state.data) return state.data;
     const isSubFolder = window.location.pathname.includes('/blog/') || window.location.pathname.endsWith('/blog');
@@ -41,6 +94,10 @@ function toggleLanguage() {
 }
 
 async function applyLanguage() {
+    document.querySelectorAll('[data-tech]').forEach(el => {
+        el.innerHTML = renderTech(el.dataset.tech.split(','));
+    });
+
     const data = await loadData();
     if (!data) return;
 
@@ -67,6 +124,10 @@ async function renderCurrentPage() {
 
     if (document.getElementById('projects-list')) {
         renderProjects(data.projects || []);
+    }
+
+    if (document.getElementById('research-list')) {
+        renderResearch(data.research || []);
     }
 
     if (document.getElementById('docs-list')) {
@@ -96,7 +157,7 @@ function renderExperience(list) {
         const period = getText(item.period);
         const desc = getText(item.description);
         const achievements = (item.achievements || []).map(a => `<li>${getText(a)}</li>`).join('');
-        const tech = (item.tech || []).join(', ');
+        const tech = renderTech(item.tech);
 
         return `
             <article>
@@ -107,7 +168,7 @@ function renderExperience(list) {
                 ${achievements ? `<h4>${t('achievements_label')}</h4><ul>${achievements}</ul>` : ''}
                 ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
                 <br clear="all">
-                <hr>
+                
             </article>
         `;
     }).join('');
@@ -128,7 +189,7 @@ function renderProjects(list) {
         const fullDesc = getText(item.fullDescription);
         const features = (item.features?.[state.lang] || item.features?.['en'] || item.features?.['pt'] || [])
             .map(f => `<li>${f}</li>`).join('');
-        const tech = (item.tech || []).join(', ');
+        const tech = renderTech(item.tech);
 
         const links = [];
         if (item.githubUrl) links.push(`<a href="${item.githubUrl}" target="_blank">${t('code_link')}</a>`);
@@ -143,17 +204,34 @@ function renderProjects(list) {
         return `
             <article>
                 <h3>${title}</h3>
-                ${status ? `<p><strong>${t('status_label')}</strong> ${status}</p>` : ''}
+                ${status ? `<p><strong>${t('status_label')}</strong> <span class="status-ok">${status}</span></p>` : ''}
                 ${item.image ? `<p><img src="${item.image}" alt="${title}" loading="lazy" decoding="async" border="2"></p>` : ''}
                 <p>${fullDesc || shortDesc}</p>
                 ${features ? `<h4>${t('features_label')}</h4><ul>${features}</ul>` : ''}
                 ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
                 ${video}
                 ${links.length > 0 ? `<p>${links.join(' | ')}</p>` : ''}
-                <hr>
+                
             </article>
         `;
     }).join('');
+}
+
+function renderResearch(list) {
+    const container = document.getElementById('research-list');
+    if (!container) return;
+    if (list.length === 0) {
+        container.innerHTML = `<p>${t('research_empty')}</p>`;
+        return;
+    }
+    container.innerHTML = list.map(item => `
+        <article>
+            <h3>${getText(item.title)}</h3>
+            <p>${getText(item.description)}</p>
+            ${item.url ? `<p><a href="${item.url}" target="_blank">${t('read_more')}</a></p>` : ''}
+            
+        </article>
+    `).join('');
 }
 
 function renderDocsList(list) {
@@ -162,16 +240,14 @@ function renderDocsList(list) {
 
     container.innerHTML = list.map(item => {
         const title = getText(item.title);
-        const category = item.category || 'General';
         const link = item.url || (item.slug ? `doc.html?slug=${item.slug}` : '#');
         const targetAttr = item.url ? 'target="_blank" rel="noopener noreferrer"' : '';
 
         return `
             <article>
                 <h3>${title}</h3>
-                <p><strong>Categoria:</strong> ${category}</p>
                 <p><a href="${link}" ${targetAttr}>${t('read_more')}</a></p>
-                <hr>
+                
             </article>
         `;
     }).join('');
@@ -207,8 +283,7 @@ function renderSingleDoc(list) {
         <article>
             <p><a href="docs.html">${t('back_docs')}</a></p>
             <h2>${title}</h2>
-            <p><strong>Categoria:</strong> ${doc.category || 'General'}</p>
-            <hr>
+            
             <div>${htmlContent}</div>
         </article>
     `;
@@ -302,7 +377,7 @@ async function renderBlogPosts() {
                     <h2>${title}</h2>
                     <p><em>${date}</em></p>
                     <div>${formatMarkdown(body)}</div>
-                    <hr>
+                    
                 </article>
             `;
         }));

@@ -4,6 +4,7 @@
       "nav_about": "Sobre",
       "nav_experience": "Experiência",
       "nav_projects": "Projetos",
+      "nav_research": "Investigação",
       "nav_docs": "Documentação",
       "nav_blog": "Blog",
       "lang_btn": "🇬🇧",
@@ -23,6 +24,8 @@
       "cv_download": "Descarregar CV (PDF)",
       "experience_title": "Experiência Profissional",
       "projects_title": "Projetos",
+      "research_title": "Investigação",
+      "research_empty": "Investigação em curso de momento. Novos artigos e resultados serão publicados em breve.",
       "docs_title": "Documentação Técnica",
       "blog_title": "Blog",
       "blog_empty": "Nenhum post publicado até ao momento.",
@@ -44,6 +47,7 @@
       "nav_about": "About",
       "nav_experience": "Experience",
       "nav_projects": "Projects",
+      "nav_research": "Research",
       "nav_docs": "Documentation",
       "nav_blog": "Blog",
       "lang_btn": "🇵🇹",
@@ -63,6 +67,8 @@
       "cv_download": "Download CV (PDF)",
       "experience_title": "Work Experience",
       "projects_title": "Projects",
+      "research_title": "Research",
+      "research_empty": "Research is currently in progress. New papers and findings will be published soon.",
       "docs_title": "Technical Documentation",
       "blog_title": "Blog",
       "blog_empty": "No posts published yet.",
@@ -81,6 +87,7 @@
       "error": "Error loading data."
     }
   },
+  "research": [],
   "projects": [
     {
       "id": 1160000000000000001,
@@ -127,7 +134,7 @@
         "Kotlin Coroutines"
       ],
       "githubUrl": "https://github.com/AfonsoPaiva/ARIADNE",
-      "siteUrl": "",
+      "siteUrl": "https://afonsopaiva.github.io/ARIADNE/",
       "videoUrl": "",
       "createdAt": "2026-08-01T00:00:00.000000Z",
       "updatedAt": "2026-10-26T00:00:00.000000Z"
@@ -237,7 +244,7 @@
         "text": "COMPLETED",
         "color": "green"
       },
-      "image": "https://camo.githubusercontent.com/a63e3da58876b56b88d9b694dcf671446c2955f00c3ad42a5e9f458c719212fa/68747470733a2f2f692e706f7374696d672e63632f514d344d336856672f766964656f2d6769662d6769746875622e676966",
+      "image": "https://camo.githubusercontent.com/e2992b66f6bba4dc84702c350e6008121ce76d4b51d22b1471e939e200428dc6/68747470733a2f2f692e706f7374696d672e63632f56733738364446672f4c6f6164582d57542e706e67",
       "title": {
         "en": "Modern 3D Graphics Engine for Model Visualization and Rendering",
         "pt": "Motor Gráfico 3D Moderno para Visualização e Renderização de Modelos"
@@ -284,7 +291,7 @@
         "text": "COMPLETED",
         "color": "green"
       },
-      "image": "https://camo.githubusercontent.com/13bd7db1dc75791905ac0662c9dd1e283e1c80411b270247affcd767b609767b/68747470733a2f2f692e706f7374696d672e63632f7a584a72524744352f676966792e676966",
+      "image": "https://camo.githubusercontent.com/1a1b67608fc9f39c05c76dd4a1ca6146ffc95a9b0314656ed4ebf473d36cb759/68747470733a2f2f692e706f7374696d672e63632f6d325a774830304b2f4c6f676f2e706e67",
       "title": {
         "en": "Web & Mobile Platform for Solar Terrain Analysis and Site Management",
         "pt": "Plataforma Web e Móvel para Análise de Terrenos Solares e Gestão de Locais"
