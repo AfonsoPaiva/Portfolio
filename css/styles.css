@@ -1,123 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-
-body {
-    font-family: "Montserrat", sans-serif;
-    color: #000;
-    background: #fff;
-    line-height: 1.75;
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-header, section, article, footer {
-    margin-bottom: 48px;
-}
-h1, h2, h3, h4 {
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    margin: 28px 0 14px;
-}
-p, li {
-    margin-bottom: 12px;
-}
-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-}
-a {
-    color: #000;
-    font-weight: 700;
-    text-underline-offset: 3px;
-}
-nav a, #lang-toggle {
-    text-decoration: none;
-    background: #fff;
-    border: 2px solid #000;
-    padding: 6px 12px;
-    font: inherit;
-    cursor: pointer;
-}
-a:hover, #lang-toggle:hover {
-    background: #000;
-    color: #fff;
-    text-decoration: none;
-}
-hr {
-    border: 0;
-    margin: 40px 0;
-}
-header hr {
-    border-top: 2px solid #000;
-    margin: 16px 0 32px;
-}
-img, iframe, video {
-    max-width: 100%;
-    height: auto;
-    box-sizing: border-box;
-    border: 2px solid #000;
-}
-iframe {
-    aspect-ratio: 16 / 9;
-    width: 100%;
-}
-#projects-list article > p > img {
-    max-width: 450px;
-    max-height: 280px;
-    width: auto;
-}
-#projects-list iframe, #projects-list video {
-    width: 100%;
-    max-width: 450px;
-}
-.tech-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 32px;
-    box-sizing: border-box;
-    border: 1px solid #000;
-    padding: 0 10px;
-    margin: 4px 6px 4px 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1;
-    vertical-align: middle;
-    white-space: nowrap;
-}
-.tech-tag img {
-    width: 16px;
-    height: 16px;
-    object-fit: contain;
-    border: 0;
-}
-[data-tech] {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-    gap: 8px;
-    margin: 10px 0 20px;
-}
-[data-tech] .tech-tag {
-    margin: 0;
-}
-.edu-logo {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    border: 1px solid #000;
-    vertical-align: middle;
-    margin-right: 8px;
-}
-.status-ok {
-    color: #16a34a;
-    font-weight: 700;
-}
-table, th, td, pre {
-    border: 1px solid #000;
-    border-collapse: collapse;
-    padding: 8px;
-}
+body { font: 13px/1.45 Arial, Verdana, Helvetica, sans-serif; background: #fbf8d9; color: #222; max-width: 780px; margin: 12px auto; padding: 0 8px; }
+header, main, footer { background: #dfd0ad; border: 2px outset #eadab8; padding: 8px 10px; margin-bottom: 10px; }
+header { background: #eadab8; border-color: #f8f5c3; overflow: hidden; }
+.header-logo { float: right; background: #fbf8d9; border: 2px inset #dfd0ad; margin-left: 8px; }
+footer { padding: 6px 10px; color: #800000; font-size: 12px; }
+section, article { background: #ffd5a2; border: 2px inset #dfd0ad; padding: 8px 10px; margin-bottom: 10px; }
+section:last-child, article:last-child { margin-bottom: 0; }
+h1, h2, h3, h4 { margin: 0 0 8px; color: #800000; }
+h1 { font-size: 20px; }
+h2 { background: #f8f5c3; border: 1px solid #c8b896; padding: 3px 6px; font-size: 15px; }
+h3 { background: #a7bb6d; color: #fbf8d9; border: 1px solid #8a9c55; padding: 3px 6px; font-size: 14px; }
+h4 { font-size: 13px; }
+p, ul, ol { margin: 6px 0; }
+nav + h1 { margin-top: 8px; }
+a { color: #336699; text-decoration: underline; }
+a:visited { color: #5e5c58; }
+a:hover, a:active { color: #cc0000; text-decoration: underline; }
+nav a, nav a:visited, #lang-toggle { display: inline-block; background: #f8f5c3; color: #5e5c58; border: 2px outset #fff; padding: 2px 8px; margin: 2px 2px 2px 0; text-decoration: none; font: inherit; font-size: 12px; cursor: pointer; }
+nav a:hover, #lang-toggle:hover { color: #cc0000; background: #fbf8d9; }
+nav a:active, #lang-toggle:active { border-style: inset; }
+hr { border: 1px inset #eadab8; margin: 8px 0; }
+img, iframe, video { max-width: 100%; height: auto; box-sizing: border-box; background: #fbf8d9; border: 2px inset #dfd0ad; }
+iframe { aspect-ratio: 16 / 9; width: 100%; }
+#projects-list article > p > img, #projects-list iframe, #projects-list video { max-width: min(100%, 420px); }
+.tech-tag { display: inline-block; background: #fbf8d9; border: 1px solid #b8a682; color: #333; padding: 1px 5px; margin: 2px 4px 2px 0; font-size: 12px; }
+.tech-tag img { width: 13px; height: 13px; vertical-align: middle; border: 0; background: none; margin-right: 3px; }
+.edu-logo { width: 24px; height: 24px; vertical-align: middle; margin-right: 6px; }
+.status-ok { color: #009900; font-weight: bold; }
+table, th, td, pre { border: 1px solid #b8a682; border-collapse: collapse; padding: 4px 6px; background: #fbf8d9; }
+pre { overflow-x: auto; font-family: "Courier New", Courier, monospace; }

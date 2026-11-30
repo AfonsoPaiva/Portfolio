@@ -1,395 +1,234 @@
-const state = {
-    lang: localStorage.getItem('portfolio_lang') || 'pt',
-    data: null
-};
-
+const state = { lang: localStorage.getItem('portfolio_lang') || 'pt', data: null };
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+const SIMPLE = 'https://cdn.simpleicons.org/';
 const TECH_ICONS = {
-    'Java': 'java/java-original.svg',
-    'Java 21': 'java/java-original.svg',
-    'Go': 'go/go-original.svg',
-    'Python': 'python/python-original.svg',
-    'SQL': 'azuresqldatabase/azuresqldatabase-original.svg',
-    'JavaScript': 'javascript/javascript-original.svg',
-    'TypeScript': 'typescript/typescript-original.svg',
-    'Typescript': 'typescript/typescript-original.svg',
-    'C/C++': 'cplusplus/cplusplus-original.svg',
-    'C++': 'cplusplus/cplusplus-original.svg',
-    'C#': 'csharp/csharp-original.svg',
-    'Spring Boot': 'spring/spring-original.svg',
-    'SpringBoot': 'spring/spring-original.svg',
-    'Docker': 'docker/docker-original.svg',
-    'Kubernetes': 'kubernetes/kubernetes-original.svg',
-    'PostgreSQL': 'postgresql/postgresql-original.svg',
-    'TimescaleDB': 'https://cdn.simpleicons.org/timescale',
-    'MySQL': 'mysql/mysql-original.svg',
-    'Google Cloud': 'googlecloud/googlecloud-original.svg',
-    'Google Cloud Platform (GCP)': 'googlecloud/googlecloud-original.svg',
-    'Firebase': 'firebase/firebase-original.svg',
-    'Redis': 'redis/redis-original.svg',
-    'Gin': 'https://cdn.simpleicons.org/gin',
-    'JWT': 'https://cdn.simpleicons.org/jsonwebtokens',
-    'JWT Authentication': 'https://cdn.simpleicons.org/jsonwebtokens',
-    'Stripe': 'https://cdn.simpleicons.org/stripe',
-    'Angular': 'angular/angular-original.svg',
-    'RxJS': 'rxjs/rxjs-original.svg',
-    'Vue': 'vuejs/vuejs-original.svg',
-    'Storybook': 'storybook/storybook-original.svg',
-    'SCSS': 'sass/sass-original.svg',
-    'Flutter': 'flutter/flutter-original.svg',
-    'OpenGL': 'opengl/opengl-original.svg',
-    'GLSL': 'opengl/opengl-original.svg',
-    'Kotlin Coroutines': 'kotlin/kotlin-original.svg',
-    'Reactor': 'spring/spring-original.svg',
-    'OpenTelemetry': 'opentelemetry/opentelemetry-original.svg',
-    'ROS': 'ros/ros-original.svg',
-    'CI/CD': 'githubactions/githubactions-original.svg',
-    'Unity VR': 'unity/unity-original.svg'
+    'Java': 'java', 'Java 21': 'java', 'Go': 'go', 'Python': 'python', 'SQL': 'azuresqldatabase',
+    'JavaScript': 'javascript', 'TypeScript': 'typescript', 'Typescript': 'typescript', 'C/C++': 'cplusplus',
+    'C++': 'cplusplus', 'C#': 'csharp', 'Spring Boot': 'spring', 'SpringBoot': 'spring', 'Reactor': 'spring',
+    'Docker': 'docker', 'Kubernetes': 'kubernetes', 'PostgreSQL': 'postgresql', 'MySQL': 'mysql',
+    'Google Cloud': 'googlecloud', 'Google Cloud Platform (GCP)': 'googlecloud', 'Firebase': 'firebase',
+    'Redis': 'redis', 'Angular': 'angular', 'RxJS': 'rxjs', 'Vue': 'vuejs', 'Storybook': 'storybook',
+    'SCSS': 'sass', 'Flutter': 'flutter', 'OpenGL': 'opengl', 'GLSL': 'opengl', 'Kotlin Coroutines': 'kotlin',
+    'OpenTelemetry': 'opentelemetry', 'ROS': 'ros', 'CI/CD': 'githubactions', 'Unity VR': 'unity',
+    'TimescaleDB': SIMPLE + 'timescale', 'Gin': SIMPLE + 'gin', 'Stripe': SIMPLE + 'stripe',
+    'JWT': SIMPLE + 'jsonwebtokens', 'JWT Authentication': SIMPLE + 'jsonwebtokens'
 };
 
 function renderTech(list) {
     return (list || []).map(raw => {
-        const name = raw.trim();
-        const icon = TECH_ICONS[name];
-        const src = icon ? (icon.startsWith('http') ? icon : `${DEVICON}${icon}`) : '';
+        const name = raw.trim(), icon = TECH_ICONS[name];
+        const src = icon ? (icon.startsWith('http') ? icon : `${DEVICON}${icon}/${icon}-original.svg`) : '';
         return `<span class="tech-tag">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${name}</span>`;
     }).join('');
 }
 
 async function loadData() {
     if (state.data) return state.data;
-    const isSubFolder = window.location.pathname.includes('/blog/') || window.location.pathname.endsWith('/blog');
-    const dataUrl = isSubFolder ? '../data.json' : 'data.json';
-    try {
-        const res = await fetch(dataUrl);
-        if (!res.ok) throw new Error('Failed to load data.json');
-        state.data = await res.json();
-        return state.data;
-    } catch (err) {
-        console.error(err);
-        return null;
-    }
+    const url = location.pathname.includes('/blog') ? '../data.json' : 'data.json';
+    return state.data = await fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
 }
 
-function t(key) {
-    const trans = state.data?.translations;
-    return trans?.[state.lang]?.[key] || trans?.['pt']?.[key] || key;
-}
+const t = k => state.data?.translations?.[state.lang]?.[k] || state.data?.translations?.pt?.[k] || k;
+const getText = o => !o ? '' : (typeof o === 'string' ? o : (o[state.lang] || o.en || o.pt || ''));
 
-function getText(obj) {
-    if (!obj) return '';
-    if (typeof obj === 'string') return obj;
-    return obj[state.lang] || obj['en'] || obj['pt'] || '';
-}
-
-function setLanguage(newLang) {
-    state.lang = newLang;
-    localStorage.setItem('portfolio_lang', newLang);
-    document.documentElement.lang = newLang;
+function toggleLanguage() {
+    state.lang = state.lang === 'pt' ? 'en' : 'pt';
+    localStorage.setItem('portfolio_lang', state.lang);
+    document.documentElement.lang = state.lang;
     applyLanguage();
 }
 
-function toggleLanguage() {
-    setLanguage(state.lang === 'pt' ? 'en' : 'pt');
-}
-
 async function applyLanguage() {
-    document.querySelectorAll('[data-tech]').forEach(el => {
-        el.innerHTML = renderTech(el.dataset.tech.split(','));
-    });
-
+    document.querySelectorAll('[data-tech]').forEach(el => el.innerHTML = renderTech(el.dataset.tech.split(',')));
     const data = await loadData();
     if (!data) return;
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-    });
-
-    const langBtn = document.getElementById('lang-toggle');
-    if (langBtn) {
-        langBtn.textContent = t('lang_btn');
-    }
-
-    renderCurrentPage();
-}
-
-async function renderCurrentPage() {
-    const data = await loadData();
-    if (!data) return;
-
-    if (document.getElementById('experience-list')) {
-        renderExperience(data.experience || []);
-    }
-
-    if (document.getElementById('projects-list')) {
-        renderProjects(data.projects || []);
-    }
-
-    if (document.getElementById('research-list')) {
-        renderResearch(data.research || []);
-    }
-
-    if (document.getElementById('docs-list')) {
-        renderDocsList(data.docs || []);
-    }
-
-    if (document.getElementById('single-doc-content')) {
-        renderSingleDoc(data.docs || []);
-    }
-
-    if (document.getElementById('blog-posts')) {
-        renderBlogPosts();
-    }
+    document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+    const btn = document.getElementById('lang-toggle');
+    if (btn) btn.textContent = t('lang_btn');
+    renderExperience(data.experience || []);
+    renderProjects(data.projects || []);
+    renderResearch(data.research || []);
+    renderDocsList(data.docs || []);
+    renderSingleDoc(data.docs || []);
+    renderBlogPosts();
 }
 
 function renderExperience(list) {
-    const container = document.getElementById('experience-list');
-    if (!container) return;
-    if (list.length === 0) {
-        container.innerHTML = '<p>' + t('error') + '</p>';
-        return;
-    }
-
-    container.innerHTML = list.map(item => {
-        const role = getText(item.role);
-        const company = getText(item.company);
-        const period = getText(item.period);
-        const desc = getText(item.description);
+    const el = document.getElementById('experience-list');
+    if (!el) return;
+    el.innerHTML = !list.length ? `<article><p>${t('error')}</p></article>` : list.map(item => {
         const achievements = (item.achievements || []).map(a => `<li>${getText(a)}</li>`).join('');
         const tech = renderTech(item.tech);
-
-        return `
-            <article>
-                <img src="${item.logo || 'https://placehold.co/60'}" width="60" height="60" border="2" align="left" hspace="10" alt="${company}">
-                <h3>${role} - ${company}</h3>
-                <p><strong>${t('period_label')}</strong> ${period}</p>
-                <p>${desc}</p>
-                ${achievements ? `<h4>${t('achievements_label')}</h4><ul>${achievements}</ul>` : ''}
-                ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
-                <br clear="all">
-                
-            </article>
-        `;
+        return `<article>
+            <h3>${getText(item.role)} - ${getText(item.company)}</h3>
+            <img src="${item.logo || 'https://placehold.co/60'}" width="60" height="60" align="left" hspace="10" vspace="4" alt="${getText(item.company)}">
+            <p><strong>${t('period_label')}</strong> ${getText(item.period)}</p>
+            <p>${getText(item.description)}</p><br clear="all">
+            ${achievements ? `<h4>${t('achievements_label')}</h4><ul>${achievements}</ul>` : ''}
+            ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
+        </article>`;
     }).join('');
 }
 
 function renderProjects(list) {
-    const container = document.getElementById('projects-list');
-    if (!container) return;
-    if (list.length === 0) {
-        container.innerHTML = '<p>' + t('error') + '</p>';
-        return;
-    }
-
-    container.innerHTML = list.map(item => {
-        const title = getText(item.title);
-        const status = item.status?.text || '';
-        const shortDesc = getText(item.shortDescription);
-        const fullDesc = getText(item.fullDescription);
-        const features = (item.features?.[state.lang] || item.features?.['en'] || item.features?.['pt'] || [])
-            .map(f => `<li>${f}</li>`).join('');
-        const tech = renderTech(item.tech);
-
-        const links = [];
-        if (item.githubUrl) links.push(`<a href="${item.githubUrl}" target="_blank">${t('code_link')}</a>`);
-        if (item.siteUrl) links.push(`<a href="${item.siteUrl}" target="_blank">${t('site_link')}</a>`);
-        if (item.videoUrl) links.push(`<a href="${item.videoUrl}" target="_blank">${t('video_link')}</a>`);
-
+    const el = document.getElementById('projects-list');
+    if (!el) return;
+    el.innerHTML = !list.length ? `<article><p>${t('error')}</p></article>` : list.map(item => {
+        const title = getText(item.title), status = item.status?.text || '';
+        const features = (item.features?.[state.lang] || item.features?.en || item.features?.pt || []).map(f => `<li>${f}</li>`).join('');
+        const tech = renderTech(item.tech), links = [];
+        if (item.githubUrl) links.push(`<a href="${item.githubUrl}" target="_blank">[${t('code_link')}]</a>`);
+        if (item.siteUrl) links.push(`<a href="${item.siteUrl}" target="_blank">[${t('site_link')}]</a>`);
+        if (item.videoUrl) links.push(`<a href="${item.videoUrl}" target="_blank">[${t('video_link')}]</a>`);
         const yt = item.videoUrl?.match(/(?:youtu\.be\/|v=)([\w-]+)/);
-        const video = yt
-            ? `<p><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${title}" loading="lazy" frameborder="2" allowfullscreen></iframe></p>`
-            : (item.videoUrl ? `<p><video src="${item.videoUrl}" controls preload="metadata" border="2"></video></p>` : '');
-
-        return `
-            <article>
-                <h3>${title}</h3>
-                ${status ? `<p><strong>${t('status_label')}</strong> <span class="status-ok">${status}</span></p>` : ''}
-                ${item.image ? `<p><img src="${item.image}" alt="${title}" loading="lazy" decoding="async" border="2"></p>` : ''}
-                <p>${fullDesc || shortDesc}</p>
-                ${features ? `<h4>${t('features_label')}</h4><ul>${features}</ul>` : ''}
-                ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
-                ${video}
-                ${links.length > 0 ? `<p>${links.join(' | ')}</p>` : ''}
-                
-            </article>
-        `;
+        const video = yt ? `<p><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${title}" loading="lazy" allowfullscreen></iframe></p>`
+            : (item.videoUrl ? `<p><video src="${item.videoUrl}" controls preload="metadata"></video></p>` : '');
+        return `<article>
+            <h3>${title}</h3>
+            ${status ? `<p><strong>${t('status_label')}</strong> <span class="status-ok">[${status}]</span></p>` : ''}
+            ${item.image ? `<p><img src="${item.image}" alt="${title}" loading="lazy" decoding="async"></p>` : ''}
+            <p>${getText(item.fullDescription) || getText(item.shortDescription)}</p>
+            ${features ? `<h4>${t('features_label')}</h4><ul>${features}</ul>` : ''}
+            ${tech ? `<p><strong>${t('tech_label')}</strong> ${tech}</p>` : ''}
+            ${video}${links.length ? `<hr><p>${links.join(' ')}</p>` : ''}
+        </article>`;
     }).join('');
 }
 
 function renderResearch(list) {
-    const container = document.getElementById('research-list');
-    if (!container) return;
-    if (list.length === 0) {
-        container.innerHTML = `<p>${t('research_empty')}</p>`;
-        return;
-    }
-    container.innerHTML = list.map(item => `
-        <article>
-            <h3>${getText(item.title)}</h3>
-            <p>${getText(item.description)}</p>
-            ${item.url ? `<p><a href="${item.url}" target="_blank">${t('read_more')}</a></p>` : ''}
-            
-        </article>
-    `).join('');
+    const el = document.getElementById('research-list');
+    if (!el) return;
+    el.innerHTML = !list.length ? `<article><p>${t('research_empty')}</p></article>` : list.map(item => `<article>
+        <h3>${getText(item.title)}</h3><p>${getText(item.description)}</p>
+        ${item.url ? `<p><a href="${item.url}" target="_blank">[${t('read_more')}]</a></p>` : ''}
+    </article>`).join('');
 }
 
 function renderDocsList(list) {
-    const container = document.getElementById('docs-list');
-    if (!container) return;
-
-    container.innerHTML = list.map(item => {
-        const title = getText(item.title);
-        const link = item.url || (item.slug ? `doc.html?slug=${item.slug}` : '#');
-        const targetAttr = item.url ? 'target="_blank" rel="noopener noreferrer"' : '';
-
-        return `
-            <article>
-                <h3>${title}</h3>
-                <p><a href="${link}" ${targetAttr}>${t('read_more')}</a></p>
-                
-            </article>
-        `;
-    }).join('');
+    const el = document.getElementById('docs-list');
+    if (!el) return;
+    el.innerHTML = list.map(item => `<article>
+        <h3>${getText(item.title)}</h3>
+        <p><a href="${item.url || (item.slug ? `doc.html?slug=${item.slug}` : '#')}" ${item.url ? 'target="_blank" rel="noopener noreferrer"' : ''}>[${t('read_more')}]</a></p>
+    </article>`).join('');
 }
 
 function renderSingleDoc(list) {
-    const container = document.getElementById('single-doc-content');
-    if (!container) return;
-
-    const params = new URLSearchParams(window.location.search);
-    let slug = params.get('slug');
-    if (!slug && list.length > 0) {
-        slug = list[0].slug;
-    }
+    const el = document.getElementById('single-doc-content');
+    if (!el) return;
+    const slug = new URLSearchParams(location.search).get('slug') || list[0]?.slug;
     const doc = list.find(d => d.slug === slug);
-
     if (!doc) {
-        container.innerHTML = `<p>${t('doc_not_found')}</p><p><a href="docs.html">${t('back_docs')}</a></p>`;
+        el.innerHTML = `<article><p>${t('doc_not_found')}</p><p><a href="docs.html">[${t('back_docs')}]</a></p></article>`;
         return;
     }
-
-    const title = getText(doc.title);
     const content = getText(doc.content);
-
-    let htmlContent = '';
-    if (typeof marked !== 'undefined' && marked.parse) {
-        htmlContent = marked.parse(content);
-    } else {
-        htmlContent = `<pre style="white-space: pre-wrap; font-family: inherit;">${content}</pre>`;
-    }
-
-    container.innerHTML = `
-        <article>
-            <p><a href="docs.html">${t('back_docs')}</a></p>
-            <h2>${title}</h2>
-            
-            <div>${htmlContent}</div>
-        </article>
-    `;
+    const html = (typeof marked !== 'undefined' && marked.parse) ? marked.parse(content) : `<pre>${content}</pre>`;
+    el.innerHTML = `<article><p><a href="docs.html">[${t('back_docs')}]</a></p><h2>${getText(doc.title)}</h2><hr><div>${html}</div></article>`;
 }
 
 function formatMarkdown(text) {
     if (!text) return '';
-    let html = text.replace(/\r\n/g, '\n');
-
-    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
-    html = html.replace(/_([^_]+)_/g, '<em>$1</em>');
-
-    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, txt, url) => {
-        const href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
-        return `<a href="${href}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
-    });
-
-    const blocks = html.split(/\n{2,}/);
-    return blocks.map(block => {
-        block = block.trim();
-        if (!block) return '';
-        const lines = block.split('\n');
-
-        if (lines.length > 0 && lines.every(l => /^\d+\.\s+/.test(l))) {
-            return `<ol>${lines.map(l => `<li>${l.replace(/^\d+\.\s+/, '')}</li>`).join('')}</ol>`;
-        }
-        if (lines.length > 0 && lines.every(l => /^[-*]\s+/.test(l))) {
-            return `<ul>${lines.map(l => `<li>${l.replace(/^[-*]\s+/, '')}</li>`).join('')}</ul>`;
-        }
-
-        return `<p>${block.replace(/\n/g, '<br>')}</p>`;
-    }).join('');
+    return text.replace(/\r\n/g, '\n')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
+        .replace(/_([^_]+)_/g, '<em>$1</em>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => `<a href="${/^https?:\/\//i.test(url) ? url : 'https://' + url}" target="_blank" rel="noopener noreferrer">${txt}</a>`)
+        .split(/\n{2,}/).map(b => {
+            b = b.trim();
+            if (!b) return '';
+            const lines = b.split('\n');
+            if (lines.every(l => /^\d+\.\s+/.test(l))) return `<ol>${lines.map(l => `<li>${l.replace(/^\d+\.\s+/, '')}</li>`).join('')}</ol>`;
+            if (lines.every(l => /^[-*]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${l.replace(/^[-*]\s+/, '')}</li>`).join('')}</ul>`;
+            return `<p>${b.replace(/\n/g, '<br>')}</p>`;
+        }).join('');
 }
 
 const translationCache = new Map();
-
 async function translateText(text, targetLang) {
     if (!text || targetLang === 'en') return text;
-    const cacheKey = `${targetLang}:${text}`;
-    if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
-
+    const key = `${targetLang}:${text}`;
+    if (translationCache.has(key)) return translationCache.get(key);
     try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
-        const res = await fetch(url);
-        if (!res.ok) return text;
-        const data = await res.json();
-        const translated = (data[0] || []).map(item => item[0]).join('') || text;
-        translationCache.set(cacheKey, translated);
-        return translated;
-    } catch {
-        return text;
-    }
+        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`);
+        const data = res.ok ? await res.json() : null;
+        const out = (data?.[0] || []).map(i => i[0]).join('') || text;
+        translationCache.set(key, out);
+        return out;
+    } catch { return text; }
 }
 
 async function renderBlogPosts() {
-    const container = document.getElementById('blog-posts');
-    if (!container) return;
-
+    const el = document.getElementById('blog-posts');
+    if (!el) return;
     try {
         const res = await fetch('https://api.github.com/repos/AfonsoPaiva/Portfolio/events', { cache: 'no-store' });
-        if (!res.ok) throw new Error('API error');
-        const events = await res.json();
-
-        const seen = new Set();
-        const posts = [];
-
-        for (const ev of events) {
-            if (ev.type === 'DiscussionEvent' && ev.payload?.discussion) {
-                const disc = ev.payload.discussion;
-                if (!seen.has(disc.id)) {
-                    seen.add(disc.id);
-                    posts.push(disc);
-                }
-            }
+        if (!res.ok) throw new Error();
+        const seen = new Set(), posts = [];
+        for (const ev of await res.json()) {
+            const d = ev.type === 'DiscussionEvent' && ev.payload?.discussion;
+            if (d && !seen.has(d.id)) { seen.add(d.id); posts.push(d); }
         }
-
-        if (posts.length === 0) {
-            container.innerHTML = `<p>${t('blog_empty')}</p>`;
-            return;
-        }
-
-        const lang = state.lang;
-        const rendered = await Promise.all(posts.map(async post => {
-            const title = (lang === 'pt') ? await translateText(post.title, 'pt') : post.title;
-            const body = (lang === 'pt') ? await translateText(post.body, 'pt') : post.body;
-            const date = new Date(post.created_at).toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB');
-
-            return `
-                <article>
-                    <h2>${title}</h2>
-                    <p><em>${date}</em></p>
-                    <div>${formatMarkdown(body)}</div>
-                    
-                </article>
-            `;
+        if (!posts.length) { el.innerHTML = `<article><p>${t('blog_empty')}</p></article>`; return; }
+        const rendered = await Promise.all(posts.map(async p => {
+            const title = state.lang === 'pt' ? await translateText(p.title, 'pt') : p.title;
+            const body = state.lang === 'pt' ? await translateText(p.body, 'pt') : p.body;
+            const date = new Date(p.created_at).toLocaleDateString(state.lang === 'pt' ? 'pt-PT' : 'en-GB');
+            return `<article><h2>${title}</h2><p><em>${date}</em></p><hr><div>${formatMarkdown(body)}</div></article>`;
         }));
-
-        container.innerHTML = rendered.join('');
-
-    } catch (err) {
-        console.error(err);
-        container.innerHTML = `<p>${t('error')}</p>`;
-    }
+        el.innerHTML = rendered.join('');
+    } catch { el.innerHTML = `<article><p>${t('error')}</p></article>`; }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    applyLanguage();
-});
+function initHeaderLogo() {
+    const header = document.querySelector('header');
+    if (!header || header.querySelector('.header-logo')) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'header-logo';
+    cv.width = cv.height = 68;
+    header.prepend(cv);
+    const ctx = cv.getContext('2d'), N = 17, S = 68 / N;
+    const imgs = [
+        'https://thumb.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/960px-Java_programming_language_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/1280px-Tux.svg.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail',
+        `${DEVICON}azuresqldatabase/azuresqldatabase-original.svg`,
+        `${DEVICON}go/go-original.svg`,
+        `${DEVICON}spring/spring-original.svg`,
+        `${DEVICON}docker/docker-original.svg`
+    ].map(src => {
+        const c = document.createElement('canvas'), i = new Image();
+        c.width = c.height = 68;
+        i.onload = () => {
+            const w = i.naturalWidth || 68, h = i.naturalHeight || 68, sc = Math.min(60 / w, 60 / h);
+            c.getContext('2d').drawImage(i, (68 - w * sc) / 2, (68 - h * sc) / 2, w * sc, h * sc);
+            c.ready = true;
+        };
+        i.src = src;
+        return c;
+    });
+    const cells = Array.from({ length: N * N }, (_, i) => ({
+        c: i % N, r: (i / N) | 0, d: ((i / N | 0) / N) * 0.45 + Math.random() * 0.35,
+        vx: (Math.random() - 0.3) * 30, vy: (Math.random() - 0.6) * 30
+    }));
+    const draw = (c, k, lp, out) => {
+        if (!c.ready) return;
+        ctx.globalAlpha = out ? 1 - lp : lp;
+        if (!k) ctx.drawImage(c, 0, 0);
+        else ctx.drawImage(c, k.c * S, k.r * S, S, S, k.c * S + (out ? k.vx * lp : 0), k.r * S + (out ? k.vy * lp : 0), S, S);
+    };
+    const t0 = performance.now();
+    (function loop(now) {
+        const step = ((now - t0) / 3500) % imgs.length, idx = step | 0, nxt = (idx + 1) % imgs.length;
+        const p = Math.max(0, ((step % 1) * 3.5 - 1.9) / 1.4);
+        ctx.clearRect(0, 0, 68, 68);
+        if (!p) draw(imgs[idx], null, 0, true);
+        else for (const k of cells) {
+            const lp = Math.min(1, Math.max(0, (p - k.d) / 0.35));
+            if (lp > 0) draw(imgs[nxt], k, lp, false);
+            if (lp < 1) draw(imgs[idx], k, lp, true);
+        }
+        requestAnimationFrame(loop);
+    })(t0);
+}
+
+document.addEventListener('DOMContentLoaded', () => { initHeaderLogo(); applyLanguage(); });
